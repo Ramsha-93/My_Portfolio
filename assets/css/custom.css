@@ -1,0 +1,429 @@
+/*
+ * Ramsha Saleem - site styles
+ * Loads after main.css and overrides the template defaults.
+ * Colours come from my profile picture: dark espresso, warm gold and a cream background.
+ */
+
+/* ---------- Colours and fonts ---------- */
+:root {
+  --heading-font: "Playfair Display", "Raleway", serif;
+
+  --background-color: #faf8f4;
+  --default-color: #3d3934;
+  --heading-color: #1b1a17;
+  --accent-color: #b8863f;      /* gold, darkened a bit so it stays readable on cream */
+  --accent-dark: #8a5a2b;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+
+  --nav-color: #b9ad9c;
+  --nav-hover-color: #ffffff;
+  --nav-mobile-background-color: #14110f;
+  --nav-dropdown-background-color: #14110f;
+  --nav-dropdown-color: #b9ad9c;
+  --nav-dropdown-hover-color: #ffffff;
+}
+
+.light-background {
+  --background-color: #f4f1ea;
+  --surface-color: #ffffff;
+}
+
+.dark-background {
+  --background-color: #14110f;
+  --default-color: #ece7de;
+  --heading-color: #ffffff;
+  --surface-color: #201c19;
+  --contrast-color: #ffffff;
+}
+
+#header {
+  --background-color: #14110f;
+  --default-color: #ece7de;
+  --heading-color: #ffffff;
+  --surface-color: #1c1815;
+  border-right: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+::selection {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* Keyboard users should always see where they are */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ---------- Sections: spacing ---------- */
+section,
+.section {
+  padding: 48px 0;
+}
+
+.section-title {
+  padding-bottom: 32px;
+}
+
+.section-title h2:after {
+  background: var(--accent-color);
+}
+
+@media (min-width: 1400px) {
+  .header ~ main .container,
+  .header ~ #footer .container {
+    max-width: 1260px;
+  }
+}
+
+/* ---------- Sidebar header ---------- */
+.header .profile-img img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 3px solid var(--accent-color);
+}
+
+.header .logo h1 {
+  font-family: var(--heading-font);
+  letter-spacing: 0.5px;
+}
+
+.navmenu a {
+  border-left: 3px solid transparent;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  border-left-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+}
+
+#preloader {
+  background: #14110f;
+}
+
+/* ---------- Hero ---------- */
+.hero:before {
+  background: transparent;
+}
+
+.hero h2 {
+  font-family: var(--heading-font);
+  color: #111827;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+}
+
+.hero p {
+  color: #111827;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+}
+
+.hero p span {
+  color: #111827;
+  border-bottom-color: var(--accent-color);
+}
+
+.hero .hero-note {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #111827;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+}
+
+/* The hero text fades up once when the page loads */
+.hero .container h2,
+.hero .container p {
+  opacity: 0;
+  animation: hero-in 0.8s ease-out forwards;
+}
+.hero .container h2 { animation-delay: 0.1s; }
+.hero .container p { animation-delay: 0.3s; }
+.hero .container .hero-note { animation-delay: 0.5s; }
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- About, stats ---------- */
+.about .row {
+  align-items: flex-start;
+}
+
+.about .row > .col-lg-4 img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+}
+
+.about .content {
+  padding-left: 28px;
+}
+
+.about .content h2 {
+  margin-top: 0;
+}
+
+.about .content ul {
+  margin: 0;
+}
+
+.about .content ul li {
+  min-height: 44px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.about .content ul i {
+  margin-top: 10px;
+}
+
+.about .content .row {
+  row-gap: 0;
+}
+
+.about .content ul li {
+  margin-bottom: 12px;
+}
+
+.stats .stats-item {
+  padding: 18px 30px;
+}
+
+.stats .stats-item i {
+  color: var(--accent-color);
+}
+
+/* ---------- Skills ---------- */
+.skill-group {
+  height: 100%;
+  padding: 22px 24px;
+  background: var(--surface-color);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 14px rgba(20, 17, 15, 0.07);
+}
+
+.skill-group h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+}
+
+.skill-group h3 i {
+  margin-right: 6px;
+  color: var(--accent-color);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--accent-dark);
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  border-radius: 20px;
+}
+
+/* ---------- Resume ---------- */
+.resume .resume-item {
+  padding-bottom: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--accent-color), transparent 40%);
+}
+
+.resume .resume-item::before {
+  background: var(--accent-color);
+  border: none;
+  box-shadow: 0 0 0 3px var(--background-color);
+}
+
+.resume .resume-item h5 {
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  color: var(--accent-dark);
+}
+
+.resume .resume-title {
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-cv,
+.btn-outline-accent {
+  display: inline-block;
+  padding: 10px 22px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.btn-cv {
+  margin-top: 8px;
+  color: #fff;
+  background: var(--accent-color);
+}
+
+.btn-cv:hover {
+  color: #fff;
+  background: var(--accent-dark);
+}
+
+.btn-outline-accent {
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-color);
+}
+
+.btn-outline-accent:hover {
+  color: #fff;
+  background: var(--accent-color);
+}
+
+.more-projects {
+  margin-top: 56px;
+}
+
+/* ---------- Projects ---------- */
+.portfolio .isotope-container {
+  align-items: stretch;
+}
+
+.portfolio .portfolio-item {
+  display: flex;
+}
+
+.portfolio .portfolio-content {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+}
+
+.portfolio .portfolio-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  background: linear-gradient(160deg, rgba(20, 17, 15, 0.88), rgba(90, 62, 30, 0.6));
+  border-radius: 8px;
+}
+
+.portfolio .portfolio-content .portfolio-info h4 {
+  background: var(--accent-color);
+}
+
+/* ---------- Services ---------- */
+.services .service-item .icon {
+  background: var(--accent-color);
+  border: none;
+}
+
+.services .service-item:hover .icon {
+  background: var(--surface-color);
+}
+
+/* ---------- Contact ---------- */
+.contact .container > .row {
+  align-items: stretch;
+}
+
+.contact .container > .row > [class*="col-"] {
+  display: flex;
+}
+
+.contact .info-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact .info-item {
+  margin-bottom: 28px;
+}
+
+.contact .info-item:last-child {
+  margin-bottom: 0;
+}
+
+.contact .contact-form {
+  width: 100%;
+  height: 100%;
+}
+
+.contact .info-item i {
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+}
+
+.contact .info-item:hover i {
+  background: var(--accent-color);
+}
+
+.contact .contact-form button[type=submit],
+.scroll-top {
+  background: var(--accent-color);
+}
+
+.contact .contact-form button[type=submit]:hover,
+.scroll-top:hover {
+  background: var(--accent-dark);
+}
+
+.form-hint {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--accent-dark);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 30px 0;
+  background: #14110f;
+  color: #cfc7ba;
+  border-top: 3px solid var(--accent-color);
+}
+
+.footer .sitename {
+  font-family: var(--heading-font);
+  color: var(--accent-color);
+}
+
+/* ---------- Small screens and reduced motion ---------- */
+@media (max-width: 768px) {
+  .skill-group { padding: 18px; }
+  .about .content {
+    padding-left: 12px;
+  }
+
+  .about .row > .col-lg-4 img {
+    height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
